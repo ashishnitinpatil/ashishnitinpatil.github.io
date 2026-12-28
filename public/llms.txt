@@ -1,0 +1,11 @@
+# Ashish Nitin Patil
+
+> Co-founder and CTO of MySyara, a car-services app in Dubai, UAE. Self-taught software engineer (Python, Django, GraphQL, AWS, AI agents in production). MSc Computer Science at Heriot-Watt University, in progress (expected 2028). B.Tech. Civil Engineering, VNIT Nagpur (2014). "!mmorta!" is his gaming nickname.
+
+- [Full text of the site](https://www.ashishnitinpatil.com/?text): everything on the site as plain HTML
+- [Résumé (PDF)](https://www.ashishnitinpatil.com/Resume%20-%20Ashish%20Patil.pdf)
+- [LinkedIn](https://www.linkedin.com/in/ashishnitinpatil/)
+- [GitHub](https://github.com/ashishnitinpatil)
+- [X / Twitter](https://x.com/shad0w_wa1k3r)
+
+Notes: Alpha Intelligence (part-time CTO, 2020–21 and 2026) has been wound down. Contact email is shown on request on the site and in the résumé.

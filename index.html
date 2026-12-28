@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Ashish Nitin Patil (!mmorta!) · Co-founder & CTO, MySyara</title>
+  <meta name="description" content="Ashish Nitin Patil, co-founder and CTO of MySyara in Dubai. A problem solver who uses whatever tool fits, mostly code: requirements to production, and everything after." />
+  <meta name="color-scheme" content="dark" />
+  <meta name="theme-color" content="#0b0d14" />
+  <meta property="og:title" content="Ashish Nitin Patil (!mmorta!)" />
+  <meta property="og:description" content="Co-founder & CTO at MySyara. Step into my world." />
+  <meta property="og:type" content="profile" />
+  <meta property="og:url" content="https://www.ashishnitinpatil.com/" />
+  <meta property="og:site_name" content="Ashish Nitin Patil" />
+  <meta property="og:image" content="https://www.ashishnitinpatil.com/img/og.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A low-poly living room at dusk: Ashish Nitin Patil, Co-founder &amp; CTO, MySyara, Dubai" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="robots" content="index,follow,max-image-preview:large" />
+  <link rel="canonical" href="https://www.ashishnitinpatil.com/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/src/style.css" />
+  <script>
+    // Decide 3D vs text before first paint, so visitors never see the text page flash and swap.
+    (function (d) {
+      d.classList.replace('no-js', 'js');
+      try {
+        var c = document.createElement('canvas'), gl = c.getContext('webgl2') || c.getContext('webgl');
+        if (gl && !/[?&]text\b/.test(location.search)) d.classList.add('world');
+        var lose = gl && gl.getExtension('WEBGL_lose_context'); if (lose) lose.loseContext();
+      } catch (e) {}
+    })(document.documentElement);
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Ashish Nitin Patil",
+      "alternateName": "!mmorta!",
+      "jobTitle": "Co-founder & CTO",
+      "worksFor": { "@type": "Organization", "name": "MySyara", "url": "https://www.mysyara.com" },
+      "homeLocation": { "@type": "Place", "name": "Dubai, United Arab Emirates" },
+      "alumniOf": [
+        { "@type": "CollegeOrUniversity", "name": "Visvesvaraya National Institute of Technology, Nagpur" }
+      ],
+      "affiliation": { "@type": "CollegeOrUniversity", "name": "Heriot-Watt University", "description": "MSc Computer Science, in progress (expected 2028)" },
+      "knowsAbout": ["Software architecture", "Python", "Django", "GraphQL", "Payments", "AWS", "AI agents", "DevOps"],
+      "url": "https://www.ashishnitinpatil.com/",
+      "sameAs": [
+        "https://www.linkedin.com/in/ashishnitinpatil/",
+        "https://github.com/ashishnitinpatil",
+        "https://stackoverflow.com/users/2689986/shad0w-wa1k3r",
+        "https://x.com/shad0w_wa1k3r"
+      ]
+    }
+  }
+  </script>
+  <script>
+    // Google Analytics 4: loads only on the live domain, so local testing and previews don't count as visits.
+    if (/(^|\.)ashishnitinpatil\.com$/.test(location.hostname)) {
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { dataLayer.push(arguments); };
+      gtag('js', new Date());
+      gtag('config', 'G-7B93ZQF8KD');
+      var ga = document.createElement('script');
+      ga.async = true;
+      ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-7B93ZQF8KD';
+      document.head.appendChild(ga);
+    }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#text">Skip to the text version</a>
+
+  <!-- 3D layer: a progressive enhancement over the text below -->
+  <div id="world" aria-hidden="true"></div>
+  <div id="fade" aria-hidden="true"></div>
+  <div id="titlecard" aria-hidden="true"><p class="tc-kicker"></p><p class="tc-title"></p><p class="tc-sub"></p></div>
+
+  <nav id="menu" aria-label="Scenes">
+    <div class="menu-id">
+      <span class="menu-name">Ashish Nitin Patil</span>
+      <span class="menu-tag"><span class="nick">!mmorta!</span></span>
+    </div>
+    <ul>
+      <li><button data-scene="home">Life</button></li>
+      <li class="group"><span>Education</span>
+        <ul>
+          <li><button data-scene="hwu">Heriot-Watt</button></li>
+          <li><button data-scene="vnit">VNIT Nagpur</button></li>
+        </ul>
+      </li>
+      <li class="group"><span>Work</span>
+        <ul>
+          <li><button data-scene="mysyara">MySyara</button></li>
+          <li><button data-scene="before">Before MySyara</button></li>
+          <li><button data-scene="alpha">Alpha Intelligence</button></li>
+        </ul>
+      </li>
+      <li><button data-scene="farm">Side projects</button></li>
+      <li><button data-scene="den"><span class="nick">!mmorta!</span></button></li>
+      <li><button data-scene="contact" class="menu-hi">Say hi</button></li>
+    </ul>
+  </nav>
+
+  <!-- always-visible shortcuts: the things recruiters and friends look for first -->
+  <nav id="quick" aria-label="Quick links">
+    <a href="/Resume%20-%20Ashish%20Patil.pdf" download="Resume - Ashish Patil.pdf">Résumé</a>
+    <button type="button" class="quick-email">Email</button>
+    <a href="https://www.linkedin.com/in/ashishnitinpatil/">LinkedIn</a>
+    <button id="btn-text" type="button">Text version</button>
+  </nav>
+
+  <p id="sr-live" class="sr-only" aria-live="polite"></p>
+  <aside id="panel" aria-label="About this scene" hidden>
+    <button id="panel-toggle" type="button" aria-expanded="true" aria-controls="panel-body">Hide</button>
+    <div id="panel-body"></div>
+  </aside>
+
+  <div id="slow" role="status" hidden>
+    <p>Feeling laggy? These 3D scenes need a reasonably capable computer or phone.</p>
+    <p><button type="button" class="slow-text">Read it as a page</button> <button type="button" class="slow-close">Keep exploring</button></p>
+  </div>
+
+  <section id="intro" aria-label="Introduction">
+    <p class="intro-eyebrow">Ashish Nitin Patil · Co-founder &amp; CTO, MySyara · Dubai</p>
+    <p class="intro-title">Autodidact problem&#8209;solver with a passion for technology.<br /><span>Father, Husband, Engineer, Dota2 fanatic.</span></p>
+    <p class="intro-sub">Requirements to production, and everything after. Pick a scene from the menu, or start at home.</p>
+    <div class="intro-cta">
+      <button id="btn-enter" type="button">Enter</button>
+      <a href="#text">or read it as a page</a>
+    </div>
+  </section>
+
+  <!-- Canonical content: what search engines, AI agents, screen readers and no-JS visitors read. -->
+  <main id="text">
+    <header class="text-hero">
+      <p class="intro-eyebrow">Co-founder &amp; CTO · MySyara · Dubai</p>
+      <button type="button" class="back-world">Back to the 3D world (Esc)</button>
+      <h1>Ashish Nitin Patil <small>!mmorta!</small></h1>
+      <p class="text-title">Autodidact problem-solver with a passion for technology.<br /><span>Father, Husband, Engineer, Dota2 fanatic.</span></p>
+      <p>Requirements to production, and everything after: architecture, building, deploying and keeping it running.</p>
+    </header>
+
+    <section id="home" data-scene="home">
+      <h2>Life</h2>
+      <p class="kicker">Dubai, UAE</p>
+      <p>I live in Dubai with my wife and our kid. When I'm not building something I'm learning something, playing Dota 2 or chess, or rewatching a TV series for the fourth time.</p>
+      <p><span class="nick">!mmorta!</span> is my gaming nickname.</p>
+            <p>Languages: English, Hindi, Marathi.</p>
+    </section>
+
+    <section id="hwu" data-scene="hwu">
+      <h2>Heriot-Watt University</h2>
+      <p class="kicker">MSc Computer Science<br />2025 – <dfn class="gloss" tabindex="0" data-gloss="expected">2028</dfn></p>
+      <p>Going back for the theory behind what I've been doing for a decade. About halfway done.</p>
+    </section>
+
+    <section id="vnit" data-scene="vnit">
+      <h2>VNIT Nagpur</h2>
+      <p class="kicker">B.Tech. Civil Engineering<br />2010 – 2014</p>
+      <p>I studied civil engineering in India's Orange City, and taught myself to code along the way.</p>
+      <p>The highlight was a results analyser: it parsed the university's PDF result sheets and made them easy to search and compare, and my classmates used it. I also gave an introductory Python lecture to second-year computer science students.</p>
+      <p>Before that: Class XII at Fergusson Junior College, Pune (2008–10), with vocational electronics.</p>
+      <p>Self-taught since: Udacity Nanodegrees in Full Stack Web (2018), Blockchain (2019) and Cloud DevOps (2022).</p>
+    </section>
+
+    <section id="mysyara" data-scene="mysyara">
+      <h2>MySyara</h2>
+      <p class="kicker">Co-founder &amp; CTO · Feb 2019 → now</p>
+      <p><a href="https://www.mysyara.com">MySyara</a> is a car-services platform: maintenance, repairs, washes and tyres, booked from an app. I'm one of its five co-founders and the CTO: I've owned the technology since the first commit, and I work with the other founders on product, operations and growth.</p>
+      <p>I built the engineering team from scratch and hired and mentored every engineer. I ship almost every other day, with zero or minimal downtime. People who've worked with me describe me as calm under pressure.</p>
+      <p>These are the jumps that mattered:</p>
+      <ol class="chapters">
+        <li id="ch-1"><span class="ch-n">01</span><span class="ch-y">2026</span><strong>AI on the front line.</strong> Our WhatsApp AI agent now handles about 57% of conversations end to end, from first questions to quotes and bookings, so the team steps in only for custom quotes and changes to existing orders. Customers get answers far faster: the median first reply is about 20× quicker, and the slow tail shrank from hours to under a minute. Every change is tested against ~200 diverse conversations, simulated close to live and graded by an LLM judge. A lighter voice agent now handles phone calls too.</li>
+        <li id="ch-2"><span class="ch-n">02</span><span class="ch-y">since 2019</span><strong>Pricing engine.</strong> Prices by service, area, make, model and tier, plus tyre, battery and parts margins, vouchers, referrals, wallet and cashback, so the business can change offers without new code.</li>
+        <li id="ch-3"><span class="ch-n">03</span><span class="ch-y">since 2020</span><strong>Tuned per market, down to the area.</strong> Regions, currencies, services and time slots tuned per market and per area, with a scheduling engine that handles capacity and overbooking.</li>
+        <li id="ch-4"><span class="ch-n">04</span><span class="ch-y">since 2019</span><strong>Every job tracked, end to end.</strong> From booking to auto-assignment of valets, washers and mechanics, inspections, incidents, partner payouts and tips, with recurring plans that create tomorrow's jobs every night.</li>
+        <li id="ch-5"><span class="ch-n">05</span><span class="ch-y">since 2019</span><strong>13+ payment integrations.</strong> Payment and financing options: cards, subscriptions, buy-now-pay-later, bank instalments, open banking and marketplace splits.</li>
+        <li id="ch-6"><span class="ch-n">06</span><span class="ch-y">since 2019</span><strong>One backend, many clients.</strong> A single GraphQL backend serving the iOS and Android apps, the website and our internal tools.</li>
+        <li id="ch-7"><span class="ch-n">07</span><span class="ch-y">since 2022</span><strong>Upgraded in place, never rewritten.</strong> Django 2 to 5.2 LTS, Python 3.9 to 3.12 and Postgres 12 to 16, done live the whole way.</li>
+        <li id="ch-8"><span class="ch-n">08</span><span class="ch-y">2026</span><strong>One inbox, our own CRM.</strong> Calls, email, WhatsApp, Instagram and Facebook messages land in one inbox, feeding a CRM built for our team: a leads pipeline that converts straight into customer accounts and orders, plus support tickets from any channel.</li>
+      </ol>
+      <p><strong>Stack:</strong> Python and Django, GraphQL, PostgreSQL and Redis on AWS, with React and TypeScript for the web and internal tools.</p>
+      <p><strong>How I work now:</strong> I write the spec, AI coding agents write most of the code, and I review every diff. Around 4,400 backend commits, a quarter of them this year.</p>
+    </section>
+
+    <section id="before" data-scene="before">
+      <h2>Before MySyara</h2>
+      <p class="kicker">2013 – 2019</p>
+      <ul>
+        <li><strong>MkrSqr</strong> (2013–14): first startup. Python backend and web crawlers on AWS.</li>
+        <li><strong>Mu Sigma</strong> (2014–15): trainee decision scientist for one of the world's largest retailers. Spot award for ownership.</li>
+        <li><strong>Finomena</strong> (2015–16): 5th hire at a fintech. Hired for data pipelines; ended up owning deployments and all of DevOps too.</li>
+        <li><strong>Hercules Group</strong> (2017): ERPNext consultant for client businesses.</li>
+        <li><strong>Tool-Jack</strong> (2017–19): tech lead for an auto-parts e-commerce platform and its B2B side.</li>
+        <li><strong>BitAzu</strong> (2018): a crypto exchange for India. The trade server ran; a central bank ban ended it.</li>
+      </ul>
+    </section>
+
+    <section id="alpha" data-scene="alpha">
+      <h2>Alpha Intelligence</h2>
+      <p class="kicker">Part-time CTO, alongside MySyara · 2020–21, 2026</p>
+      <p><strong>2020–21:</strong> a platform that tracked trading signals from public channels, scored how each played out, and sized positions by risk.</p>
+      <p><strong>2026:</strong> tried to revive it in the AI era, on my own time and building it alone. I tested a lot of different strategies across different tickers, timeframes and varying risk appetites: some with multiple trades in a day, some with very few in a year.</p>
+      <p>It needed more time and effort from someone with deeper market knowledge and trading know-how. AI can't help you when the expertise isn't hands-on, so I wound it down.</p>
+    </section>
+
+    <section id="farm" data-scene="farm">
+      <h2>Side projects</h2>
+      <p class="kicker">Things I build for myself</p>
+      <ul>
+        <li><strong><a href="https://copper.ashishnitinpatil.com">Copper</a></strong>: a local-first personal finance app. Works offline; your data syncs only to your own Google Drive.</li>
+        <li><strong><a href="https://github.com/ashishnitinpatil/agent-session-board">Agent Session Board</a></strong>: a dashboard for triaging dozens of AI coding-agent sessions at once.</li>
+        <li><strong><a href="https://github.com/ashishnitinpatil/local-voice-dictation">Local voice dictation</a></strong>: fully offline dictation and meeting transcription on Linux.</li>
+        <li><strong>Rubik's cube guides</strong>: illustrated walkthroughs with an animated cube that shows what every move does and why: <a href="/rubiks-cube/3x3-beginner.html">3×3 beginner method</a> and <a href="/rubiks-cube/2x2-last-layer.html">2×2 last layer</a>.</li>
+        <li><strong>Open source</strong>: miscellaneous contributions to projects I use.</li>
+        <li><strong><a href="https://stackoverflow.com/users/2689986/shad0w-wa1k3r">Stack Overflow</a></strong>: 13,000+ reputation since 2013, mostly Python and Django.</li>
+      </ul>
+      <p>Plus a few half-baked ones lying around.</p>
+    </section>
+
+    <section id="den" data-scene="den">
+      <h2><span class="nick">!mmorta!</span></h2>
+      <p class="kicker">Off the clock</p>
+      <p><span class="nick">!mmorta!</span> is my gaming identity. In Dota 2 I'm a support main: over 6,000 matches, mostly Lion, Witch Doctor and Lich. The job is making the rest of the team shine, which isn't far from my day job.</p>
+      <p>Chess on chess.com, mostly blitz and far too much bullet. And I rate everything I watch.</p>
+      <ul class="links">
+        <li><a href="https://www.dotabuff.com/players/129201469">Dota 2 (Dotabuff)</a></li>
+        <li><a href="https://www.chess.com/member/ashishnitinpatil">Chess (chess.com)</a></li>
+        <li><a href="https://www.imdb.com/user/ur33741705">IMDb ratings</a></li>
+        <li><a href="https://github.com/ashishnitinpatil">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/ashishnitinpatil/">LinkedIn</a></li>
+        <li><a href="https://instagram.com/ashishnitinpatil">Instagram</a></li>
+        <li><a href="https://x.com/shad0w_wa1k3r">X / Twitter</a></li>
+      </ul>
+    </section>
+
+    <section id="contact" data-scene="contact">
+      <h2>Say hi</h2>
+      <p>Friends, founders, investors, recruiters, and bots with good manners: all welcome.</p>
+      <p><button type="button" class="reveal-email">Show my email</button> <span class="email-out" aria-live="polite"></span></p>
+      <p><a href="/Resume%20-%20Ashish%20Patil.pdf" download="Resume - Ashish Patil.pdf">Download my résumé (PDF)</a></p>
+      <ul class="links">
+        <li><a href="https://www.linkedin.com/in/ashishnitinpatil/">LinkedIn</a></li>
+        <li><a href="https://github.com/ashishnitinpatil">GitHub</a></li>
+        <li><a href="https://instagram.com/ashishnitinpatil">Instagram</a></li>
+        <li><a href="https://x.com/shad0w_wa1k3r">X / Twitter</a></li>
+      </ul>
+    </section>
+
+    <footer class="colophon">
+      <p>Built with Three.js and Claude Code. The fireflies are the particles from <a href="/old-site/">my 2017 site</a>, retired to the countryside.</p>
+    </footer>
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

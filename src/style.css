@@ -1,0 +1,170 @@
+/* self-hosted fonts (open source, OFL): no third-party requests */
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource-variable/jetbrains-mono/wght.css';
+
+:root {
+  --bg: #0b0d14;
+  --ink: #ece8e1;
+  --muted: #a7a3b3;
+  --line: rgba(255, 255, 255, 0.12);
+  --glass: rgba(12, 14, 22, 0.72);
+  --accent: #ffb454;
+  --accent-2: #ec008c;
+  --sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--sans); }
+a { color: var(--accent); }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.skip { position: absolute; left: -999px; top: 8px; z-index: 100; background: var(--accent); color: #000; padding: 8px 12px; border-radius: 6px; }
+.skip:focus { left: 8px; }
+
+/* ---------- Text version (default when no JS / no WebGL) ---------- */
+#text { max-width: 46rem; margin: 0 auto; padding: 4rem 1.25rem 6rem; }
+#text section { padding: 2.5rem 0; border-top: 1px solid var(--line); }
+#text h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; margin: .2em 0 .4em; }
+#text h1 small { font: 500 .45em var(--mono); color: var(--accent); margin-left: .4em; }
+#text h2 { margin: 0 0 .2em; font-size: 1.6rem; }
+.kicker, .intro-eyebrow { font: 500 .85rem var(--mono); letter-spacing: .01em; color: var(--muted); margin: 0 0 1rem; }
+.chapters { list-style: none; padding: 0; margin: 1.5rem 0; }
+.chapters li { position: relative; padding: .8rem 0 .8rem 4.5rem; border-bottom: 1px dashed var(--line); }
+.chapters .ch-n { position: absolute; left: 0; top: .55rem; font: 700 1.8rem var(--mono); color: var(--accent-2); opacity: .9; }
+.chapters .ch-y { display: block; font: 500 .75rem var(--mono); color: var(--muted); }
+.chapters li.hl { background: linear-gradient(90deg, rgba(236,0,140,.16), transparent); }
+.links { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; padding: 0; list-style: none; }
+.reveal-email { background: transparent; border: 1px solid var(--accent); color: var(--accent); border-radius: 999px; padding: .35rem 1rem; }
+.email-out a { font-family: var(--mono); }
+.colophon { margin-top: 3rem; color: var(--muted); font-size: .85rem; }
+
+/* ---------- World UI: hidden unless the 3D world is running ---------- */
+#world, #fade, #titlecard, #menu, #panel, #intro, #quick { display: none; }
+
+html.world #world { display: block; position: fixed; inset: 0; z-index: 0; }
+html.world #world canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+/* keep the canonical text available to assistive tech, but off-screen */
+html.world #text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; padding: 0; }
+/* keyboard users who tab into it get the text version as a readable overlay, not invisible links */
+html.world #text:focus-within { position: fixed; inset: 0; z-index: 40; width: auto; height: auto; clip: auto; overflow-y: auto; white-space: normal; max-width: none; padding: 4rem max(1.25rem, calc((100vw - 46rem) / 2)) 6rem; background: var(--bg); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+#slow { position: fixed; z-index: 35; left: 50%; bottom: calc(5rem + env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(26rem, calc(100vw - 1rem)); padding: .8rem 1rem; background: var(--glass); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid var(--line); border-radius: 14px; font-size: .9rem; }
+#slow[hidden] { display: none; }
+#slow p { margin: 0 0 .5rem; } #slow p:last-child { margin: 0; display: flex; gap: .5rem; flex-wrap: wrap; }
+#slow button { min-height: 40px; padding: 0 1rem; border-radius: 999px; border: 1px solid var(--line); background: none; }
+#slow .slow-text { background: var(--accent); color: #111; border: 0; font-weight: 700; }
+html.world body { overflow: hidden; }
+html.world #world { background: radial-gradient(ellipse at 50% 70%, #2a2238, #0b0d14 70%); }
+html.world #world canvas { opacity: 0; transition: opacity 1.2s ease; }
+html.world #world.ready canvas { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { html.world #world canvas { transition: none; } }
+
+html.world #fade { display: block; position: fixed; inset: 0; background: #0b0a14; opacity: 0; pointer-events: none; z-index: 5; transition: opacity .45s ease; }
+html.world #fade.on { opacity: 1; }
+
+html.world #titlecard { display: flex; flex-direction: column; align-items: center; justify-content: center; position: fixed; inset: 0; z-index: 6; pointer-events: none; opacity: 0; text-align: center; transition: opacity .5s ease; text-shadow: 0 2px 24px rgba(0,0,0,.6); }
+html.world #titlecard.on { opacity: 1; }
+.tc-kicker { font: 600 .8rem var(--mono); letter-spacing: .35em; text-transform: uppercase; color: var(--accent); margin: 0; }
+.tc-title { font-size: clamp(2.2rem, 7vw, 4.5rem); font-weight: 800; letter-spacing: -.02em; margin: .1em 0; }
+.tc-sub { font: 500 .95rem var(--mono); color: var(--muted); margin: 0; }
+
+/* Menu: game main-menu style, left column on desktop, bottom sheet on mobile */
+html.world #menu { display: flex; flex-direction: column; position: fixed; z-index: 10; left: 1.25rem; top: 1.25rem; bottom: 1.25rem; width: 14.5rem; padding: 1.1rem 1rem; background: var(--glass); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid var(--line); border-radius: 16px; overflow-y: auto; }
+.menu-id { display: flex; flex-direction: column; margin-bottom: 1.2rem; }
+.menu-name { font-weight: 800; font-size: 1.05rem; line-height: 1.2; }
+.menu-tag { font: 600 .85rem var(--mono); color: var(--accent); }
+#menu ul { list-style: none; margin: 0; padding: 0; }
+#menu > ul > li { margin: .15rem 0; }
+#menu .group > span { display: block; font: 600 .7rem var(--mono); letter-spacing: .18em; text-transform: uppercase; color: var(--muted); padding: .7rem .6rem .2rem; }
+#menu .group ul button { padding-left: 1.2rem; font-size: .92rem; }
+#menu button[data-scene] { display: block; width: 100%; text-align: left; background: none; border: 0; border-radius: 10px; padding: .45rem .6rem; font-weight: 600; position: relative; }
+#menu button[data-scene]:hover { background: rgba(255,255,255,.06); }
+#menu button[data-scene][aria-current="true"] { background: rgba(255,180,84,.14); color: var(--accent); }
+#menu button[data-scene][aria-current="true"]::before { content: "▸"; position: absolute; left: -.15rem; }
+#menu .menu-hi { margin-top: .6rem; border: 1px solid var(--line) !important; }
+
+html.world:not(.entered) #menu { opacity: 0; pointer-events: none; }
+html.world #menu { transition: opacity .6s ease; }
+
+/* Quick links: centred in the gap between the menu and the panel; shown on the intro too */
+html.world #quick { display: flex; position: fixed; z-index: 25; top: 1.25rem; left: calc(16rem + (100vw - 16rem - min(26rem, 34vw) - 2.5rem) / 2); transform: translateX(-50%); gap: .15rem; padding: .25rem; background: var(--glass); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid var(--line); border-radius: 999px; white-space: nowrap; }
+#quick a, #quick button { display: inline-flex; align-items: center; min-height: 2.25rem; padding: 0 .85rem; border-radius: 999px; background: none; border: 0; color: var(--ink); text-decoration: none; font-size: .85rem; font-weight: 600; }
+#quick a:hover, #quick button:hover { background: rgba(255,255,255,.08); }
+#quick #btn-text { color: var(--muted); }
+
+/* Content panel */
+html.world #panel:not([hidden]) { display: block; position: fixed; z-index: 10; right: 1.25rem; top: 1.25rem; width: min(26rem, 34vw); max-height: calc(100vh - 2.5rem); overflow-y: auto; padding: 1.3rem 1.4rem; background: var(--glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--line); border-radius: 16px; }
+#panel h2 { margin: 0 0 .2em; font-size: 1.5rem; }
+#panel p, #panel li { font-size: .95rem; }
+#panel-toggle { position: sticky; top: 0; float: right; background: rgba(0,0,0,.35); border: 1px solid var(--line); border-radius: 999px; padding: .3rem .9rem; font-size: .8rem; color: var(--muted); margin: -.3rem -.4rem 0 .5rem; }
+html.world #panel.collapsed:not([hidden]) { width: auto; padding: 0; background: none; border: 0; box-shadow: none; backdrop-filter: none; -webkit-backdrop-filter: none; }
+#panel.collapsed #panel-body { display: none; }
+#panel.collapsed #panel-toggle { float: none; margin: 0; color: var(--ink); }
+
+/* Intro */
+html.world #intro { display: flex; flex-direction: column; justify-content: center; position: fixed; inset: 0; z-index: 20; padding: 0 8vw; background: radial-gradient(ellipse at 30% 50%, rgba(5,6,12,.75), rgba(5,6,12,.15) 70%); transition: opacity .6s ease; }
+html.world #intro.gone { opacity: 0; pointer-events: none; }
+.intro-title { font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1.08; letter-spacing: -.025em; margin: .1em 0 .35em; font-weight: 800; max-width: 18ch; text-wrap: balance; hyphens: manual; }
+.intro-title span { display: block; color: var(--accent); font-size: .5em; font-weight: 700; letter-spacing: 0; margin-top: .45em; white-space: nowrap; }
+@media (max-width: 420px) { .intro-title span { white-space: normal; } }
+.intro-sub { max-width: 32rem; color: #d6d2dc; font-size: 1.1rem; }
+.intro-cta { display: flex; align-items: center; gap: 1.2rem; margin-top: 1.5rem; }
+#btn-enter { background: var(--accent); color: #111; border: 0; border-radius: 999px; padding: .8rem 2rem; font-weight: 800; font-size: 1.05rem; box-shadow: 0 0 40px rgba(255,180,84,.45); }
+#intro a { color: var(--muted); }
+
+/* Mobile: menu becomes a horizontal scroller at the bottom, panel a bottom sheet */
+/* (also tablets in portrait and phones in landscape: the side columns would leave only a sliver of scene) */
+@media (max-width: 900px), (max-height: 500px) {
+  html.world #menu { top: auto; left: .5rem; right: .5rem; bottom: calc(.5rem + env(safe-area-inset-bottom)); width: auto; height: auto; flex-direction: row; align-items: center; gap: .3rem; padding: .3rem; overflow-x: auto; border-radius: 14px;
+    -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); /* fades out on the right: there is more to swipe */ scrollbar-width: none; }
+  html.world #menu::-webkit-scrollbar, html.world #quick::-webkit-scrollbar { display: none; }
+  .menu-id, #menu .group > span { display: none; }
+  #menu ul, #menu .group ul { display: flex; gap: .2rem; }
+  #menu button[data-scene] { white-space: nowrap; min-height: 44px; padding: 0 .8rem; font-size: .88rem; }
+  #menu .group ul button { padding-left: .8rem; }
+  #menu .menu-hi { margin-top: 0; }
+  #menu > ul > li:last-child { padding-right: 2.5rem; }
+  html.world #quick { top: calc(.5rem + env(safe-area-inset-top)); left: 50%; max-width: calc(100vw - 1rem); overflow-x: auto; scrollbar-width: none; }
+  #quick a, #quick button { min-height: 40px; padding: 0 .7rem; }
+  html.world #panel:not([hidden]) { left: .5rem; right: .5rem; top: auto; bottom: calc(4.4rem + env(safe-area-inset-bottom)); width: auto; max-height: 42vh; }
+  html.world #panel.collapsed:not([hidden]) { left: 50%; right: auto; transform: translateX(-50%); }
+  #panel-toggle { min-height: 40px; }
+}
+@media (max-height: 500px) { html.world #panel:not([hidden]) { max-height: 55vh; } }
+/* short screens (phones in landscape): let the intro scroll instead of clipping the Enter button */
+@media (max-height: 560px) {
+  html.world #intro { justify-content: flex-start; overflow-y: auto; padding-top: 4.75rem; padding-bottom: 1.5rem; }
+  .intro-title { font-size: clamp(1.6rem, 4vw, 2.4rem); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.world #fade, html.world #titlecard, html.world #intro { transition: none; }
+}
+
+/* inline glossary term: no underline, tooltip on hover/focus (touch: tap focuses) */
+dfn.gloss { font-style: normal; cursor: help; position: relative; }
+dfn.gloss:hover::after, dfn.gloss:focus::after { content: attr(data-gloss); position: absolute; left: 50%; bottom: 125%; transform: translateX(-50%); white-space: nowrap; padding: .2rem .5rem; border-radius: .4rem; background: #1b1f2a; color: var(--ink, #e8e6e3); font: 500 .8rem var(--mono); box-shadow: 0 2px 8px #0008; z-index: 5; text-transform: none; letter-spacing: 0; }
+
+/* text version: headline copy of the intro card, and the keyboard way back to the world */
+#text .text-title { font-size: 1.25rem; font-weight: 700; line-height: 1.35; margin: 0 0 .6em; }
+#text .text-title span { color: var(--accent); }
+.back-world { display: none; }
+html.world #text:focus-within .back-world { display: inline-block; margin-bottom: 1.5rem; padding: .5rem .9rem; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: inherit; font: inherit; cursor: pointer; }
+
+/* title card: lower third, centred in the gap between menu and panel like the top bar, so it doesn't land on scene text */
+html.world #titlecard { justify-content: flex-end; padding-bottom: 16vh; }
+@media (min-width: 901px) and (min-height: 501px) { html.world #titlecard { inset: 0 calc(min(26rem, 34vw) + 2.5rem) 0 16rem; } }
+#panel { scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.18) transparent; }
+
+/* email popup */
+#email-dialog { border: 1px solid var(--line); border-radius: 16px; padding: 1.4rem 1.5rem; max-width: min(26rem, calc(100vw - 2rem)); background: #14131c; color: var(--ink); box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+#email-dialog::backdrop { background: rgba(5,6,12,.6); }
+#email-dialog h2 { margin: 0 0 .6rem; font-size: 1.2rem; }
+#email-dialog .email-addr { font: 500 1.05rem var(--mono); margin: 0 0 1.1rem; user-select: all; word-break: break-all; }
+#email-dialog .email-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+#email-dialog .email-actions > * { min-height: 2.5rem; padding: 0 1rem; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); font: inherit; font-size: .9rem; display: inline-flex; align-items: center; text-decoration: none; cursor: pointer; }
+#email-dialog .email-open { background: var(--accent); color: #1a1206; border-color: var(--accent); font-weight: 600; }
+/* "!mmorta!" in the monospace font everywhere, so the leading "!" can't be read as an "I" */
+.nick { font-family: var(--mono); font-size: .95em; letter-spacing: 0; }
