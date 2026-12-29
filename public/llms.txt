@@ -7,5 +7,6 @@
 - [LinkedIn](https://www.linkedin.com/in/ashishnitinpatil/)
 - [GitHub](https://github.com/ashishnitinpatil)
 - [X / Twitter](https://x.com/shad0w_wa1k3r)
+- [Stack Overflow](https://stackoverflow.com/users/2689986/shad0w-wa1k3r): 2.6 million+ people reached, mostly Python and Django
 
 Notes: Alpha Intelligence (part-time CTO, 2020–21 and 2026) has been wound down. Contact email is shown on request on the site and in the résumé.
